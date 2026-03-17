@@ -1,0 +1,42 @@
+.todoInputForm {
+    display: flex;
+    flex-direction: column;
+    margin: 2rem auto;
+    row-gap: 1rem;
+    align-items: center;
+
+    & input {
+        padding: .2rem .4rem;
+        border-color: var(--accent-border);
+        background-color: var(--accent-bg);
+        color: var(--text);
+        height: 2rem;
+        width: 500px;
+        font-size: 1.2rem;
+    }
+
+    & button {
+        transition-property: background-color, color;
+        transition-duration: 0.3s;
+        transition-timing-function: ease-in-out;
+        height: 2rem;
+        width: 150px;
+        font-size: 1.2rem;
+        background-color: var(--bg);
+        border-color: var(--accent-border);
+        color: var(--accent);
+
+        &:disabled {
+            color: var(--text);
+            background-color: var(--social-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--text-muted);
+        }
+
+        &:not(:disabled):hover {
+            cursor: pointer;
+            background-color: var(--accent-bg);
+            color: var(--text);
+        }
+    }
+}

@@ -1,0 +1,6 @@
+.todo {
+    background-color: var(--accent-bg);
+    color: var(--text);
+    margin-bottom: .5rem;
+    line-height: .8;
+}
