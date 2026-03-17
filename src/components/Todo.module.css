@@ -1,6 +1,98 @@
 .todo {
+    display: flex;
+    flex-direction: column;
     background-color: var(--accent-bg);
+    padding: 0 10px;
     color: var(--text);
     margin-bottom: .5rem;
     line-height: .8;
+
+    & h3 {
+
+        font-weight: 300;
+        font-size: 1.17em;
+        text-align: left;
+        line-height: 1.5rem;
+        margin: 0.6rem 0 10px;
+        padding: 0;
+        cursor: text;
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
+    }
+
+    & .editInput {
+        font-weight: 300;
+        font-size: 1.17em;
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--accent-border);
+        color: var(--text);
+        line-height: 1.5rem;
+        padding: 0;
+        margin: 0.6rem 0 10px;
+        box-sizing: border-box;
+        outline: none;
+    }
+
+    & button {
+        width: 140px;
+        align-self: flex-end;
+        padding: .5rem;
+        border-radius: 7px;
+        border: 1px solid var(--accent-border);
+        font-size: .9rem;
+        background-color: var(--accent-bg);
+        color: var(--text);
+        transition: all .2s ease-in-out;
+        margin-top: .6rem;
+        margin-bottom: 1rem;
+
+        &.completed {
+            background-color: var(--completed-bg);
+            color: var(--completed-text);
+            border-color: var(--completed-border);
+            text-decoration: line-through;
+        }
+
+        &.pending {
+            background-color: var(--pending-bg);
+            color: var(--pending-text);
+            border-color: var(--pending-border);
+        }
+
+        &:hover {
+            background-color: var(--accent-border);
+            cursor: pointer;
+        }
+    }
+
+}
+
+.buttonsContainer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+
+    & svg {
+        border-radius: 7px;
+        padding: 5px;
+        border: 1px solid var(--accent-border);
+
+        &:hover {
+            background-color: var(--accent-border);
+            cursor: pointer;
+        }
+    }
+
+
+
+    &:hover {
+        color: var(--accent-hover);
+        cursor: pointer;
+    }
+
 }
