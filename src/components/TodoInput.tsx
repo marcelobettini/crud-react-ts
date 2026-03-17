@@ -16,7 +16,7 @@ export function TodoInput({ onAddTodo }: Props) {
     return (
         <form className={styles.todoInputForm} onSubmit={handleSubmit}>
             <input
-                autoFocus
+                autoFocus={true}
                 type="text"
                 placeholder="Nueva tarea"
                 name="description"
