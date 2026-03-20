@@ -17,9 +17,9 @@ No test runner is configured.
 
 ## Architecture
 
-Single-page React 19 todo app with TypeScript, Vite, and CSS Modules. No routing, no backend — state is in-memory only.
+Single-page React 19 todo app with TypeScript, Vite, and CSS Modules. No routing, no backend — state is persisted in localStorage.
 
-**State management:** All state lives in `App.tsx` via `useState`. The four handlers (`handleAddTodo`, `handleStateChange`, `handleDeleteTodo`, `handleEditTodo`) are defined there and passed as props to child components (lift-state-up pattern).
+**State management:** State and CRUD logic live in `src/hooks/useTodos.ts`. `App.tsx` consumes the hook and only handles rendering (lift-state-up pattern via custom hook).
 
 **Data model** (`src/types.ts`):
 ```typescript
@@ -30,8 +30,12 @@ interface iTodo {
 }
 ```
 
+**Custom hooks** (`src/hooks/`):
+- `useTodos.ts` — owns the `iTodo[]` state and the four handlers (`handleAddTodo`, `handleStateChange`, `handleDeleteTodo`, `handleEditTodo`). Uses `useLocalStorage` internally.
+- `useLocalStorage.ts` — generic hook `useLocalStorage<T>(key, initialValue)` that mirrors the `useState` API but syncs to localStorage on every write. Intended for reuse across features (todos, theme, etc.).
+
 **Component responsibilities:**
-- `App.tsx` — owns the `iTodo[]` state and all CRUD logic
+- `App.tsx` — consumes `useTodos`, passes handlers as props to child components
 - `TodoInput.tsx` — controlled form for creating todos; validates non-empty input
 - `Todo.tsx` — individual item; supports inline edit (double-click), delete, and completion toggle via checkbox
 - `TodoList.tsx` — currently a TODO placeholder (empty component)
