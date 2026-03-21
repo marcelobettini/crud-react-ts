@@ -35,7 +35,7 @@ export function Todo({ todo, onStateChange, onDeleteTodo, onEditTodo }: Props) {
                 />
                 : <h3 onDoubleClick={() => setIsEditing(true)} title="Doble click para editar">
                     {todo.description}
-                  </h3>
+                </h3>
             }
             <div className={styles.buttonsContainer}>
                 <HiOutlineTrash title="Borrar tarea" onClick={() => onDeleteTodo(todo.id)} />

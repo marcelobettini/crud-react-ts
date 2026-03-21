@@ -2,11 +2,12 @@ import { useTodos } from './hooks/useTodos.ts'
 import { useTheme } from './hooks/useTheme.ts'
 import { Todo } from './components/Todo.tsx'
 import { TodoInput } from './components/TodoInput.tsx'
+import { TodoFilter } from './components/TodoFilter.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
 import styles from './App.module.css'
 
 export function App() {
-  const { todos, handleAddTodo, handleStateChange, handleDeleteTodo, handleEditTodo } = useTodos()
+  const { filter, filteredTodos, handleAddTodo, handleStateChange, handleDeleteTodo, handleEditTodo, handleFilterChange } = useTodos()
   const { theme, toggleTheme } = useTheme()
 
   return (
@@ -16,11 +17,13 @@ export function App() {
         <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
 
-      {/* Aquí ya no pasamos el setter al componente hijo sino el custom event que definimos arriba. Cuando en el componente hijo se dispara el evento onAddTodo, se llama a la función handleAddTodo en el componente padre. Esto simplifica el componente hijo que ya no necesita saber cómo se maneja el estado en el componente padre. */}
+      <div className={styles.controls}>
+        <TodoInput onAddTodo={handleAddTodo} />
+        <TodoFilter filter={filter} onFilterChange={handleFilterChange} />
+      </div>
 
-      <TodoInput onAddTodo={handleAddTodo} />
-      {todos.length ?
-        todos.map((todo) => (
+      {filteredTodos.length ?
+        filteredTodos.map((todo) => (
           <Todo
             key={todo.id}
             todo={todo}
@@ -32,4 +35,3 @@ export function App() {
     </>
   )
 }
-

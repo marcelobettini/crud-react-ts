@@ -3,3 +3,5 @@ export interface iTodo {
     description: string
     isCompleted: boolean
 }
+
+export type FilterType = 'all' | 'completed' | 'pending'
