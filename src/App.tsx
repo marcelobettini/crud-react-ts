@@ -23,6 +23,7 @@ export function App() {
       </div>
 
       {filteredTodos.length ?
+
         filteredTodos.map((todo) => (
           <Todo
             key={todo.id}
@@ -30,7 +31,8 @@ export function App() {
             onStateChange={handleStateChange}
             onDeleteTodo={handleDeleteTodo}
             onEditTodo={handleEditTodo} />
-        )) :
+        ))
+        :
         <p className='warning'>No hay tareas para mostrar</p>}
     </>
   )

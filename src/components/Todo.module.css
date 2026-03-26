@@ -84,15 +84,6 @@
 
         &:hover {
             background-color: var(--accent-border);
-            cursor: pointer;
         }
     }
-
-
-
-    &:hover {
-        color: var(--accent-hover);
-        cursor: pointer;
-    }
-
 }
