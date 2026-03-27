@@ -1,6 +1,5 @@
-import type { iTodo } from '../types'
 import styles from './TodoInput.module.css'
-import React, { useState, type Dispatch, type SubmitEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 
 interface Props {
     onAddToDo: (newTodo: string) => void
@@ -19,13 +18,15 @@ export function TodoInput({ onAddToDo }: Props) {
     }
 
     return (
-        <form className={styles.todoInputForm} 
-        onSubmit={handleSubmit}>
+        <form className={styles.todoInputForm}
+            onSubmit={handleSubmit}>
             <input
-                type="text"
-                placeholder="Nueva tarea"
+                autoFocus={true}
                 name="description"
-                onChange={(e) => setDescription(e.target.value)} />
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Nueva tarea"
+                type="text"
+            />
             <button
                 type="submit"
                 disabled={!description.trim()}

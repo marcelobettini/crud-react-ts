@@ -1,6 +1,8 @@
+import { useState } from "react"
+import { HiOutlineTrash } from "react-icons/hi"
 import type { iTodo } from "../types"
 import styles from './Todo.module.css'
-import { useState } from "react"
+import { FirstLetterToUpper } from "../utils"
 
 interface Props {
     todo: iTodo
@@ -9,13 +11,13 @@ interface Props {
     onEditToDo: (id: string, newDescription: string) => void
 }
 
-export function Todo({ todo, onDeleteToDo, onStateChange, 
+export function Todo({ todo, onDeleteToDo, onStateChange,
     onEditToDo }: Props) {
-    const [isEditing, setIsEditing] = useState(false);
-    const [draft, setDraft] = useState(todo.description);
+    const [isEditing, setIsEditing] = useState(false)
+    const [draft, setDraft] = useState(todo.description)
 
     const confirmEdit = () => {
-        const trimed = draft.trim();
+        const trimed = draft.trim()
         if (trimed && trimed !== todo.description) {
             onEditToDo(todo.id, trimed)
         }
@@ -27,27 +29,30 @@ export function Todo({ todo, onDeleteToDo, onStateChange,
             {isEditing ?
                 <input
                     autoFocus
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
+                    className={styles.editInput}
                     onBlur={confirmEdit}
+                    onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={e => {
                         if (e.key === "Enter") confirmEdit()
                         if (e.key === "Escape") setIsEditing(false)
                     }
-                    } /> :
+                    }
+                    value={FirstLetterToUpper(draft)}
+
+                /> :
                 <h3
                     onDoubleClick={() => setIsEditing(true)}>
                     {todo.description}
                 </h3>
             }
-            <p>{todo.isCompleted}</p>
-            <button onClick={() => { onDeleteToDo(todo.id) }}>
-                Eliminar
-            </button>
-            <button onClick={() => { onStateChange(todo.id) }}
-                style={{ backgroundColor: todo.isCompleted ? 'green' : 'red' }}>
-                {todo.isCompleted ? 'Completa' : 'Pendiente'}
-            </button>
+            <div className={styles.buttonsContainer}>
+                <HiOutlineTrash onClick={() => { onDeleteToDo(todo.id) }} />
+
+                <button onClick={() => { onStateChange(todo.id) }}
+                    className={todo.isCompleted ? styles.completed : styles.pending}>
+                    {todo.isCompleted ? 'Completa' : 'Pendiente'}
+                </button>
+            </div>
         </article>
     )
 }
