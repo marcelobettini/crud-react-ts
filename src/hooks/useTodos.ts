@@ -1,5 +1,7 @@
 import type { iTodo } from "../types"
 import { useLocalStorage } from "./useLocalStorage"
+import { type FilterType } from "../types";
+import { useState } from "react";
 
 // Hook específico para la lista de tareas.
 // Encapsula el estado y los handlers, de modo que App.tsx solo se ocupa
@@ -10,6 +12,11 @@ const STORAGE_KEY = "todos"
 
 export function useTodos() {
     const [todos, setTodos] = useLocalStorage<iTodo[]>(STORAGE_KEY, []);
+    const [filter, setFilter] = useState<FilterType>('all');
+
+    const filteredTodos = filter === 'all' ? todos : filter === 'completed' ?
+        todos.filter(todo => todo.isCompleted) : todos.filter(todo => !todo.isCompleted);
+
 
     const handleAddToDo = (newTodo: string) => {
         const newTask: iTodo = {
@@ -39,5 +46,10 @@ export function useTodos() {
                 : todo)
         setTodos(updatedTodos)
     }
-    return { todos, handleAddToDo, handleDeleteToDo, handleEditTodo, handleStateChange }
+
+    const handleFilterChange = (filter: FilterType) => {
+        setFilter(filter)
+    }
+
+    return { filter, filteredTodos, handleAddToDo, handleDeleteToDo, handleEditTodo, handleStateChange, handleFilterChange }
 }

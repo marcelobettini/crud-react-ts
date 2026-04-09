@@ -3,3 +3,7 @@ export interface iTodo {
     description: string
     isCompleted: boolean
 }
+
+export type Theme = 'light' | 'dark';
+
+export type FilterType = 'all' | 'pending' | 'completed' | "urgente"
